@@ -46,3 +46,7 @@ Metadata and human-readable guidance that helps recipients understand what chang
 ## JavaScript package profile (proposed)
 
 The `-JAVASCRIPT` profiles specialize generic requirements for npm ecosystem packages, including TypeScript libraries published as JavaScript. The proposed [JavaScript remediation set]({{ site.baseurl }}/standards/rel-009-javascript-coordinated-adoption/) binds exact package identities and digests to supported consumer changes; it does not inherit Java's BOM or whole-line republication mechanism. See the [PR review brief](https://github.com/finos-osera/remediation-standards/pull/99#issuecomment-6321428330) for experimental status and evidence gaps.
+
+## Promotion verdict and publisher manifest
+
+A promotion verdict is a pipeline-generated decision bound to evaluated artifact bytes, check outcomes and retained evidence. Proposed [REL-010]({{ site.baseurl }}/standards/rel-010-promotion-verdict-sidecar/) specifies its format and discovery. A publisher manifest declares intended input files; it is not a promotion decision. The verdict complements VEX, SBOM and build provenance rather than replacing their assertions.

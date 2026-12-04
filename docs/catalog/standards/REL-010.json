@@ -1,0 +1,91 @@
+{
+  "schema-version": "0.1.0",
+  "standard": {
+    "schema-version": "0.1.0",
+    "sequence": 300,
+    "standard_id": "REL-010",
+    "title": "Promotion Verdict Sidecar",
+    "summary": "The promotion pipeline publishes a versioned verdict beside each released artifact, binding check outcomes and retained evidence to the exact evaluated bytes.",
+    "doc-status": "Pre-Draft",
+    "standard-version": "0.0.1",
+    "candidate-pack": "Not assigned",
+    "ratified-in": "Not ratified",
+    "ratified-date": "Not ratified",
+    "fitness-role": "Proposed promotion-pipeline checks",
+    "type": "REL",
+    "category": "Release Process",
+    "applies-to": [
+      "Promotion pipeline operators",
+      "Repository operators",
+      "Enterprise recipients"
+    ],
+    "requirements": [
+      {
+        "id": "REL-010.REQ-001",
+        "level": "MUST",
+        "text": "The promotion pipeline must produce a schema-versioned JSON verdict identifying the exact pack, standard versions, effective check IDs, blocking roles, outcomes, expected and observed values, and retained evidence; incomplete blocking evaluation must not authorize promotion.",
+        "checkability": "automated",
+        "checks": [
+          {
+            "id": "REL-010.CHECK-001",
+            "title": "Verdict is complete and consistent with the evaluated pack",
+            "type": "release-evidence",
+            "severity": "blocking",
+            "implementation": "osera-exchange.rel010.verdict_contract",
+            "evidence": [
+              "verdict_json",
+              "schema_validation",
+              "retained_pack_definition",
+              "effective_check_reconciliation"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "REL-010.REQ-002",
+        "level": "MUST",
+        "text": "The verdict must bind the source revision, producer and registry reference, evaluator identity and version, and artifact and evidence SHA-256 digests to the evaluation; changing bytes or reevaluating a release must create a separate record.",
+        "checkability": "automated",
+        "checks": [
+          {
+            "id": "REL-010.CHECK-002",
+            "title": "Verdict subjects and evidence match evaluated bytes",
+            "type": "release-evidence",
+            "severity": "blocking",
+            "implementation": "osera-exchange.rel010.verdict_binding",
+            "evidence": [
+              "calculated_artifact_digests",
+              "retained_evidence_digests",
+              "source_revision",
+              "producer_registry_reference",
+              "evaluator_identity"
+            ]
+          }
+        ]
+      },
+      {
+        "id": "REL-010.REQ-003",
+        "level": "MUST",
+        "text": "Repository operators must publish the pipeline-generated verdict at the artifact filename plus .osera-verdict.json in the same release location, with transactional publication and immutable retention; producer uploads must not substitute for the pipeline verdict.",
+        "checkability": "automated",
+        "checks": [
+          {
+            "id": "REL-010.CHECK-003",
+            "title": "Authoritative verdict accompanies the promoted artifact",
+            "type": "publication",
+            "severity": "blocking",
+            "implementation": "osera-exchange.rel010.verdict_publication",
+            "evidence": [
+              "artifact_and_sidecar_locations",
+              "promotion_transaction_record",
+              "sidecar_digest",
+              "retained_acceptance_record"
+            ]
+          }
+        ]
+      }
+    ],
+    "source_path": "docs/_standards/rel-010-promotion-verdict-sidecar.md",
+    "url": "/standards/rel-010-promotion-verdict-sidecar/"
+  }
+}

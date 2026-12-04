@@ -124,3 +124,7 @@ For v0.1.0, the working group SHOULD use "OSERA-SP-0.1.0 aligned" only when a re
 REL-003-JAVASCRIPT remains an unratified naming Draft; REL-005-JAVASCRIPT and REL-009-JAVASCRIPT are initial Pre-Drafts. Their proposed blocking semantics are experimental, not additions to the ratified gate above.
 
 Retain the exact source revision, parent/profile versions, effective checks and evidence for each experiment. Report these results separately from ratified-pack alignment. Unimplemented checks remain `not-tested`; missing evidence does not become a pass. The [PR review brief](https://github.com/finos-osera/remediation-standards/pull/99#issuecomment-6321428330) tracks implementation responsibilities and unresolved experiments on GitHub. Production enforcement and ratification require separate decisions recorded through the existing lifecycle.
+
+## Proposed promotion verdict sidecar
+
+[REL-010]({{ site.baseurl }}/standards/rel-010-promotion-verdict-sidecar/) proposes pipeline-owned JSON verdicts beside promoted content artifacts. Its [schema and example]({{ site.baseurl }}/examples/promotion-verdict/) preserve exact subject/evidence digests, pack/check versions, blocking roles and unresolved outcomes. Reconcile pre-publication checks and declared transaction checks against the complete effective pack; record actual sidecar publication checks in the transaction receipt. A schema-valid partial record cannot establish alignment. This proposal does not alter the 0.1.0 output example or introduce a new signature envelope.
