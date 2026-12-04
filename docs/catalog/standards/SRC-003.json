@@ -5,13 +5,13 @@
     "sequence": 130,
     "standard_id": "SRC-003",
     "title": "License Headers for New Files",
-    "summary": "New source or test files match the prevailing license format of the surrounding project.",
-    "doc-status": "Ratified",
-    "standard-version": "0.1.0",
-    "candidate-pack": "OSERA-SP-0.1.0 ratified",
-    "ratified-in": "OSERA-SP-0.1.0",
-    "ratified-date": "2026-09-10",
-    "fitness-role": "Required check",
+    "summary": "Newly authored files follow local license conventions without copied copyright attribution; existing upstream notices are preserved.",
+    "doc-status": "Pre-Draft",
+    "standard-version": "0.2.0",
+    "candidate-pack": "Not assigned",
+    "ratified-in": "Not ratified",
+    "ratified-date": "Not ratified",
+    "fitness-role": "Proposed blocking check",
     "type": "SRC",
     "category": "Source Changes",
     "applies-to": [
@@ -21,19 +21,23 @@
       {
         "id": "SRC-003.REQ-001",
         "level": "MUST",
-        "text": "New source or test files added by a patch must follow the prevailing license-header convention of the surrounding project.",
+        "text": "Newly authored source or test files must follow the determinable local license-header convention, omitting copyright attribution by default; existing upstream notices must be preserved in modified or imported files, and file origin and any required attribution exception must be evidenced.",
         "checkability": "partially-automated",
         "checks": [
           {
             "id": "SRC-003.CHECK-001",
-            "title": "New files use the local license-header convention",
+            "title": "File origin, local license convention and notice preservation are evidenced",
             "type": "source",
             "severity": "blocking",
             "implementation": "osera-fitness.src003.license_headers",
             "evidence": [
               "new_files",
-              "nearest_same_type_file",
+              "file_origin_classification",
+              "upstream_source_references",
+              "local_reference_files",
               "license_header_check",
+              "notice_preservation_diff",
+              "attribution_exception_rationale",
               "not_applicable_rationale"
             ]
           }

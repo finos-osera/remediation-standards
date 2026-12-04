@@ -46,3 +46,7 @@ Metadata and human-readable guidance that helps recipients understand what chang
 ## JavaScript package profile (proposed)
 
 The `-JAVASCRIPT` profiles specialize generic requirements for npm ecosystem packages, including TypeScript libraries published as JavaScript. The proposed [JavaScript remediation set]({{ site.baseurl }}/standards/rel-009-javascript-coordinated-adoption/) binds exact package identities and digests to supported consumer changes; it does not inherit Java's BOM or whole-line republication mechanism. See the [PR review brief](https://github.com/finos-osera/remediation-standards/pull/99#issuecomment-6321428330) for experimental status and evidence gaps.
+
+## Newly authored and imported files
+
+For the proposed [SRC-003 revision]({{ site.baseurl }}/standards/src-003-license-headers/), a newly authored file is created by the patch producer rather than copied or derived from existing upstream content. A file newly added to Git can instead be an upstream import. Record origin evidence before applying the new-file attribution default; existing notices remain preserved on imported, derived and modified content.
