@@ -111,3 +111,12 @@ OpenVEX and CycloneDX examples should identify the patched artifact, vulnerabili
   ]
 }
 ```
+
+## Source license notices
+
+These cases illustrate proposed SRC-003 0.2.0, not the frozen 0.1.0 gate:
+
+- A producer writes a new test in a module whose tests use an Apache license header. Keep that license text; omit the copyright attribution by default rather than copying the neighboring author's name.
+- A backport imports an upstream file containing its original notices. Preserve those notices even if another local file uses a different holder. Check established local variants and record the upstream commit/path. A conflict with all variants requires manual evidence, not notice removal.
+- A DTD begins with a maintenance comment. That comment alone does not establish a license convention; record the other same-type files inspected and any not-applicable rationale.
+- Removing a required license notice or substituting another license fails the proposed check. An explicit attribution obligation is an evidenced exception to the omission default, not permission to invent a copyright holder.
