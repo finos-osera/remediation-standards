@@ -124,3 +124,9 @@ For v0.1.0, the working group SHOULD use "OSERA-SP-0.1.0 aligned" only when a re
 REL-003-JAVASCRIPT remains an unratified naming Draft; REL-005-JAVASCRIPT and REL-009-JAVASCRIPT are initial Pre-Drafts. Their proposed blocking semantics are experimental, not additions to the ratified gate above.
 
 Retain the exact source revision, parent/profile versions, effective checks and evidence for each experiment. Report these results separately from ratified-pack alignment. Unimplemented checks remain `not-tested`; missing evidence does not become a pass. The [PR review brief](https://github.com/finos-osera/remediation-standards/pull/99#issuecomment-6321428330) tracks implementation responsibilities and unresolved experiments on GitHub. Production enforcement and ratification require separate decisions recorded through the existing lifecycle.
+
+## Proposed SRC-003 header evaluation
+
+[SRC-003 0.2.0]({{ site.baseurl }}/standards/src-003-license-headers/) proposes a new attribution default for newly authored files; the 0.1.0 blocking table above retains the ratified rules. Record the target version explicitly. Verify file origin, established local header variants and notice preservation separately. A scanner finding no declaration does not prove an exemption. Unknown origin or an unresolved imported-header conflict remains `manual-evidence-required`; only an evidenced absence of local convention permits a not-applicable header comparison.
+
+The [source-notice examples]({{ site.baseurl }}/examples/#source-license-notices) illustrate the proposal. Existing checker repairs for actual notice recognition, year normalization and local variants do not by themselves implement or ratify the new attribution rule.
