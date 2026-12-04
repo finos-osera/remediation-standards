@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Offline research fixtures for #123; not an OSERA conformance gate.
+"""Offline Python naming fixtures; not an OSERA conformance gate.
 
 Run with Python >=3.10 and pip installed. Add --uv to also exercise uv pip.
 Creates synthetic wheels and isolated installation targets in a temporary directory.
@@ -70,6 +70,12 @@ def main():
         ("exclusive lower bound", base, "osera-probe>1.4.1,<1.4.2", None, None),
         ("competing local label", base + ["1.4.1+vendor.1"], "osera-probe==1.4.1", "1.4.1+vendor.1", None),
         ("upstream postrelease", base + ["1.4.1.post1"], "osera-probe~=1.4.1", "1.4.1.post1", None),
+        ("epoch baseline", ["1!1.4.1", "1!1.4.1+osera.1"], "osera-probe==1!1.4.1", "1!1.4.1+osera.1", None),
+        ("postrelease baseline", ["1.4.1.post1", "1.4.1.post1+osera.1"], "osera-probe==1.4.1.post1", "1.4.1.post1+osera.1", None),
+        ("existing local pin", ["1.4.1+cpu", "1.4.1+cpu.osera.1"], "osera-probe==1.4.1+cpu", "1.4.1+cpu", None),
+        ("updated local pin", ["1.4.1+cpu", "1.4.1+cpu.osera.1"], "osera-probe==1.4.1+cpu.osera.1", "1.4.1+cpu.osera.1", None),
+        ("missing exact patch", ["1.4.1"], "osera-probe==1.4.1+osera.1", None, None),
+        ("range fallback", ["1.4.1"], "osera-probe~=1.4.1", "1.4.1", None),
         ("transitive public pin", base, "osera-consumer==1.0", "1.4.1+osera.10", "osera-probe==1.4.1"),
         ("transitive strict pin conflict", base, "osera-consumer==1.0", None, "osera-probe===1.4.1"),
     ]

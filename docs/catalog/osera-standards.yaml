@@ -730,8 +730,8 @@ standards:
     versions on a controlled index, with explicit resolver and release-identity evidence.
   extends: REL-003
   doc-status: Pre-Draft
-  standard-version: 0.0.2
-  candidate-pack: Not assigned; issue 123 exploration
+  standard-version: 0.0.3
+  candidate-pack: Not assigned
   ratified-in: Not ratified
   ratified-date: Not ratified
   fitness-role: Experimental Python profile; not an approved gate
@@ -748,9 +748,10 @@ standards:
       and OSERA identity; SemVer build-metadata spelling is not imposed on Python.
     level: MUST
     text: Patched distributions must retain the normalized upstream distribution name
-      and use the canonical version <baseline>+osera.<N>, where baseline is a supported
-      canonical public final version and N is a positive unpadded integer, with supported-tool
-      evidence that the intended remediation is selected.
+      and append +osera.<N> to a supported canonical baseline without a local label,
+      or .osera.<N> to its existing local label, preserving epochs and postrelease
+      segments, where N is a positive unpadded integer, with supported-tool evidence
+      that the intended remediation is selected.
     checkability: partially-automated
     checks:
     - id: REL-003-PYTHON.CHECK-001
@@ -1312,8 +1313,8 @@ standards:
     and bind package contents, metadata and evidence to each promoted file.
   extends: REL-005
   doc-status: Pre-Draft
-  standard-version: 0.0.1
-  candidate-pack: Not assigned; issue 123 exploration
+  standard-version: 0.0.2
+  candidate-pack: Not assigned
   ratified-in: Not ratified
   ratified-date: Not ratified
   fitness-role: Experimental Python profile; not an approved gate
@@ -2049,8 +2050,8 @@ standards:
     and digests.
   extends: REL-009
   doc-status: Pre-Draft
-  standard-version: 0.0.1
-  candidate-pack: Not assigned; issue 123 exploration
+  standard-version: 0.0.2
+  candidate-pack: Not assigned
   ratified-in: Not ratified
   ratified-date: Not ratified
   fitness-role: Experimental Python profile; not an approved gate
@@ -2118,8 +2119,10 @@ standards:
     level: MUST
     text: Providers must supply a supported procedure that updates controlling requirements,
       constraints, source configuration and lockfiles or hashed installation inputs
-      together as applicable, verifies clean and repeatable installations, and reports
-      incompatible declarations without bypassing dependency checks.
+      together as applicable, verifies clean and repeatable installations, explicitly
+      refreshes locked selections, rejects unavailable or unapproved remediation results,
+      and records any reviewed replacement of incompatible declarations without silently
+      dropping dependency requirements.
     checkability: partially-automated
     checks:
     - id: REL-009-PYTHON.CHECK-003
@@ -2137,6 +2140,10 @@ standards:
       - source_configuration
       - provider_maintained_rules
       - rollback_inputs
+      - lock_update_commands_and_results
+      - dependency_override_review
+      - unavailable_remediation_negative_control
+      - competing_producer_negative_control
   source_path: docs/_standards/rel-009-python-coordinated-adoption.md
   url: "/standards/rel-009-python-coordinated-adoption/"
   parent_relationship:

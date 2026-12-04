@@ -6,8 +6,8 @@ title: Python Artifact Publication
 summary: Python publications preserve baseline wheel and source-distribution coverage and bind package contents, metadata and evidence to each promoted file.
 extends: REL-005
 doc-status: Pre-Draft
-standard-version: 0.0.1
-candidate-pack: Not assigned; issue 123 exploration
+standard-version: 0.0.2
+candidate-pack: Not assigned
 ratified-in: Not ratified
 ratified-date: Not ratified
 fitness-role: Experimental Python profile; not an approved gate
@@ -93,7 +93,7 @@ requirements:
 
 ## Scope and status
 
-This **Pre-Draft** extends [REL-005]({{ site.baseurl }}/standards/rel-005-artifact-publication-hygiene/) working version 0.2.2 for [#123](https://github.com/finos-osera/remediation-standards/issues/123). REQ/CHECK-001 specializes inventory; parent 002–004 remain inherited for identity, per-file uploader/signature/digest binding and staging, and immutable acceptance records. Added 005–007 cover sources, archive/index integrity and Python metadata compatibility. Proposed blocking checks are not active gates, and implementation names are not implemented validators. A future pack must pin parent/profile versions together.
+This **Pre-Draft** extends [REL-005]({{ site.baseurl }}/standards/rel-005-artifact-publication-hygiene/) working version 0.2.2. REQ/CHECK-001 specializes inventory; parent 002–004 remain inherited for identity, per-file uploader/signature/digest binding and staging, and immutable acceptance records. Added 005–007 cover sources, archive/index integrity and Python metadata compatibility. Proposed blocking checks are not active gates, and implementation names are not implemented validators. A future pack must pin parent/profile versions together.
 
 ## Distribution inventory and compatibility
 
@@ -101,7 +101,7 @@ Retain the exact upstream index observation, filenames, digests, file roles, whe
 
 Additional package companions are optional when absent upstream, but separately required OSERA provenance and test evidence remain required. Recognized additions receive applicable checks; unexpected uploads remain staged under the parent rule. Verify the actual uploaded distributions, not a repository build manifest alone.
 
-CHECK-001 and CHECK-007 MUST compare runtime support against the baseline and retain installation, public-import and entry-point evidence for declared environments. Native wheels additionally need ABI/shared-library validation appropriate to their supported targets. Wheel tags and `Requires-Python` alone do not prove compatibility. This defines publication compatibility for these distributions; it does not reinterpret Java bytecode under REL-002. A broader runtime compatibility standard remains a governance follow-up.
+CHECK-001 and CHECK-007 MUST compare runtime support against the baseline and retain installation, public-import and entry-point evidence for declared environments. Native wheels additionally need ABI/shared-library validation appropriate to their supported targets. Wheel tags and `Requires-Python` alone do not prove compatibility. This defines publication compatibility for these distributions; it does not reinterpret Java bytecode under REL-002.
 
 ## Archive and metadata checks
 
@@ -119,7 +119,7 @@ Parent CHECK-003 remains required in this proposed profile: retain the observed 
 
 Evaluate PEP 740 distribution attestations as additional evidence under [REL-007]({{ site.baseurl }}/standards/rel-007-build-provenance-and-signed-attestation/). They bind one filename and SHA-256 subject to an in-toto statement. PyPI Publish concerns publication identity and intent, not build reproduction or test correctness. Private-index publication must not claim it was a PyPI upload. [Index hosted attestations](https://packaging.python.org/en/latest/specifications/index-hosted-attestations/), [PyPI Publish predicate](https://docs.pypi.org/attestations/publish/v1/).
 
-Replacing the mandatory OpenPGP registry model with keyless identities needs a versioned REL-004 revision or Python profile, registry schema and trust-policy work coordinated with #56/#57. It cannot be implemented by silently overriding REL-004 from this REL-005 child. REL-007 remains observe-only. Test-report digests remain governed by REL-001; feed/SBOM identities and pedigree remain governed by FEED-001/002. Python evidence-sidecar discovery must be demonstrated on the proposed index; arbitrary SBOM or signature files are not assumed to be accepted as package distributions.
+Replacing the mandatory OpenPGP registry model with keyless identities needs a versioned REL-004 revision or Python profile, registry schema and trust-policy work. It cannot be implemented by silently overriding REL-004 from this REL-005 child. REL-007 remains observe-only. Test-report digests remain governed by REL-001; feed/SBOM identities and pedigree remain governed by FEED-001/002. Python evidence-sidecar discovery must be demonstrated on the proposed index; arbitrary SBOM or signature files are not assumed to be accepted as package distributions.
 
 ## Review cases
 
@@ -132,4 +132,4 @@ Replacing the mandatory OpenPGP registry model with keyless identities needs a v
 | Package hash passes but required producer signature is missing | Inherited CHECK-003 unresolved; no promotion pass |
 | Valid publishing attestation without build provenance | No claim of source-to-binary proof |
 
-Before Draft approval, exercise real pure-Python and native-extension baselines, agree legacy sdist handling and environment coverage, demonstrate evidence discovery and signature verification, and resolve the producer trust-model decision. See the [research and parent audit]({{ site.baseurl }}/research/python-ecosystem/) for measured coverage and remaining work.
+Conformance evidence must cover the declared pure-Python and native-extension baselines, legacy sdist handling, supported environments, evidence discovery and signature verification. Resolver tests alone do not establish these publication properties.

@@ -113,7 +113,7 @@ Providers MUST disclose the dependency version changes, validation performed, re
 
 ## Profile model
 
-Concrete ecosystem profiles define how to meet this outcome using their package managers and publication models. [REL-009-JAVA]({{ site.baseurl }}/standards/rel-009-java-line-release-and-bom-propagation/) specifies the Java line-release and BOM-propagation mechanism proposed in PR #67. [REL-009-JAVASCRIPT]({{ site.baseurl }}/standards/rel-009-javascript-coordinated-adoption/) is an initial Pre-Draft for npm ecosystem adoption; its gate implementations and evidence remain experimental. Python profiles remain future work.
+Concrete ecosystem profiles define how to meet this outcome using their package managers and publication models. [REL-009-JAVA]({{ site.baseurl }}/standards/rel-009-java-line-release-and-bom-propagation/) specifies the Java line-release and BOM-propagation mechanism proposed in PR #67. [REL-009-JAVASCRIPT]({{ site.baseurl }}/standards/rel-009-javascript-coordinated-adoption/) is an initial Pre-Draft for npm ecosystem adoption; its gate implementations and evidence remain experimental. [REL-009-PYTHON]({{ site.baseurl }}/standards/rel-009-python-coordinated-adoption/) specifies coordinated Python requirements, source configuration and lock updates.
 
 Profiles define the supported release unit, artifact identity, publication and propagation rules, consumer adoption procedure, and evidence formats. Whole-line republication, shared release counters, Maven BOMs, and JAR checksum rules belong to the Java profile rather than the generic standard.
 
@@ -137,4 +137,4 @@ Version 0.1.1 adds the JavaScript profile relationship and review link; parent r
 
 ## Python profile discovery revision
 
-Version 0.1.2 adds [REL-009-PYTHON]({{ site.baseurl }}/standards/rel-009-python-coordinated-adoption/) as a Pre-Draft for [#123](https://github.com/finos-osera/remediation-standards/issues/123). Parent requirements and checks are unchanged. This editorial revision is unratified; the Python profile has no assigned pack and is not an active gate.
+Version 0.1.2 adds [REL-009-PYTHON]({{ site.baseurl }}/standards/rel-009-python-coordinated-adoption/) as a Pre-Draft. Parent requirements and checks are unchanged. This editorial revision is unratified; the Python profile has no assigned pack and is not an active gate.

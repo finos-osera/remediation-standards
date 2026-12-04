@@ -152,4 +152,4 @@ Version 0.2.1 adds the JavaScript profile relationship and review link; parent r
 
 ## Python profile discovery revision
 
-Version 0.2.2 adds [REL-005-PYTHON]({{ site.baseurl }}/standards/rel-005-python-artifact-publication/) as a Pre-Draft for [#123](https://github.com/finos-osera/remediation-standards/issues/123). Parent requirements and checks are unchanged. This editorial revision is unratified; the Python profile has no assigned pack and is not an active gate.
+Version 0.2.2 adds [REL-005-PYTHON]({{ site.baseurl }}/standards/rel-005-python-artifact-publication/) as a Pre-Draft. Parent requirements and checks are unchanged. This editorial revision is unratified; the Python profile has no assigned pack and is not an active gate.
