@@ -51,4 +51,4 @@ For repeatability, retain the complete resolved dependency set and hashes approp
 | Publishing attestation present without source build provenance | No claim of source-to-binary proof; preserve REL-007 observe status |
 | Sigstore identity supplied instead of mandatory REL-004 registry fields | No waiver; producer trust-model revision must be reviewed separately |
 
-See [naming]({{ site.baseurl }}/standards/rel-003-python-patch-version-naming/), [publication]({{ site.baseurl }}/standards/rel-005-python-artifact-publication/), [adoption]({{ site.baseurl }}/standards/rel-009-python-coordinated-adoption/) and the [resolver evidence]({{ site.baseurl }}/research/python-ecosystem/). Existing pack membership and historical definitions are unchanged.
+See [naming]({{ site.baseurl }}/standards/rel-003-python-patch-version-naming/), [publication]({{ site.baseurl }}/standards/rel-005-python-artifact-publication/), and [adoption]({{ site.baseurl }}/standards/rel-009-python-coordinated-adoption/). Existing pack membership and historical definitions are unchanged.

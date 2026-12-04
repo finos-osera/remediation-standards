@@ -104,7 +104,7 @@ CHECK-001 MUST test actual selection in the declared installer, update-tool and 
 
 A pin containing an upstream local label, such as `==1.4.1+cpu`, does not admit `1.4.1+cpu.osera.1`. The adoption procedure MUST update that pin, including any controlling transitive declaration, and verify the resulting installation. An exact patched-version pin selects a release identity, but approved-origin, producer and digest checks remain necessary.
 
-The [resolver evidence]({{ site.baseurl }}/research/python-ecosystem/) informs these cases. [REL-009-PYTHON]({{ site.baseurl }}/standards/rel-009-python-coordinated-adoption/) defines index selection, lock updates and repeatable adoption. Evidence is required for every claimed supported configuration.
+[REL-009-PYTHON]({{ site.baseurl }}/standards/rel-009-python-coordinated-adoption/) defines index selection, lock updates and repeatable adoption. Evidence is required for every claimed supported configuration.
 
 ## Review cases
 

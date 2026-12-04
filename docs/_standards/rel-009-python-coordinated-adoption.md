@@ -130,4 +130,4 @@ Inherited CHECK-007 discloses all dependency and metadata changes, component tes
 | Shared namespace contributor becomes unimportable | Fail supported compatibility validation |
 | Component tests pass without integration testing | Disclose scope under CHECK-007; do not claim integration compatibility |
 
-See the [resolver evidence]({{ site.baseurl }}/research/python-ecosystem/) and [worked example]({{ site.baseurl }}/examples/python-remediation/). Resolver experiments do not establish native-wheel compatibility, production-index behavior or complete signing/evidence transport. REL-001 tests, REL-004 producer approval, REL-005 publication and FEED-001/002 evidence remain separate obligations.
+See the [worked example]({{ site.baseurl }}/examples/python-remediation/). Resolver experiments do not establish native-wheel compatibility, production-index behavior or complete signing/evidence transport. REL-001 tests, REL-004 producer approval, REL-005 publication and FEED-001/002 evidence remain separate obligations.
