@@ -1,0 +1,56 @@
+{
+  "schema_version": "0.1.0",
+  "evaluation_id": "example-evaluation-001",
+  "evaluated_at": "2026-12-03T16:00:00Z",
+  "evaluator": {
+    "name": "example-promotion-pipeline",
+    "version": "example-revision"
+  },
+  "source": {
+    "repository": "https://example.invalid/patch-sample",
+    "tag": "v1.2.3.1-osera-00001",
+    "commit": "1111111111111111111111111111111111111111"
+  },
+  "producer": "example-producer",
+  "registry_ref": "example-pack-tag",
+  "upload_account": "example-upload",
+  "pack": {
+    "id": "EXAMPLE-INCOMPLETE-PACK",
+    "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+    "definition": {
+      "uri": "https://example.invalid/pack.json",
+      "sha256": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"
+    }
+  },
+  "subjects": [
+    {
+      "filename": "sample-1.2.3.1-osera-00001.jar",
+      "size": 123,
+      "sha256": "bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb"
+    }
+  ],
+  "decision": "pending",
+  "checks": [
+    {
+      "standard": "REL-005",
+      "standard_version": "0.2.1",
+      "requirement": "REL-005.REQ-003",
+      "check": "REL-005.CHECK-003",
+      "blocking": true,
+      "status": "manual-evidence-required",
+      "expected": "Verified producer signature over the exact artifact bytes",
+      "observed": "Signature verification has not completed",
+      "rationale": "Required verification is unresolved",
+      "evidence": []
+    }
+  ],
+  "transaction_checks": [
+    {
+      "standard": "REL-010",
+      "standard_version": "0.0.1",
+      "check": "REL-010.CHECK-003",
+      "blocking": true
+    }
+  ],
+  "evidence": []
+}

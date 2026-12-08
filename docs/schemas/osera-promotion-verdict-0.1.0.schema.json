@@ -1,0 +1,388 @@
+{
+  "type": "object",
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": {
+      "const": "0.1.0"
+    },
+    "evaluation_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "evaluated_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "evaluator": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "version": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        }
+      },
+      "required": [
+        "name",
+        "version"
+      ]
+    },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "repository": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "tag": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "commit": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{40,64}$"
+        }
+      },
+      "required": [
+        "repository",
+        "tag",
+        "commit"
+      ]
+    },
+    "producer": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "registry_ref": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "upload_account": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "\\S"
+    },
+    "producer_accounts": {
+      "type": "object"
+    },
+    "pack": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "\\S"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "minLength": 64,
+          "maxLength": 64
+        },
+        "definition": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "uri": {
+              "type": "string",
+              "minLength": 1,
+              "pattern": "\\S"
+            },
+            "sha256": {
+              "type": "string",
+              "pattern": "^[a-f0-9]{64}$",
+              "minLength": 64,
+              "maxLength": 64
+            }
+          },
+          "required": [
+            "uri",
+            "sha256"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "sha256",
+        "definition"
+      ]
+    },
+    "subjects": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "filename": {
+            "type": "string",
+            "pattern": "^[^/\\\\]+$",
+            "minLength": 1
+          },
+          "size": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "filename",
+          "size",
+          "sha256"
+        ]
+      },
+      "minItems": 1
+    },
+    "decision": {
+      "enum": [
+        "promote",
+        "reject",
+        "pending"
+      ]
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "standard": {
+            "type": "string",
+            "pattern": "^[A-Z]+-[0-9]{3}(?:-[A-Z]+)?$"
+          },
+          "standard_version": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "requirement": {
+            "type": "string",
+            "pattern": "^[A-Z]+-[0-9]{3}(?:-[A-Z]+)?\\.REQ-[0-9]{3}$"
+          },
+          "check": {
+            "type": "string",
+            "pattern": "^[A-Z]+-[0-9]{3}(?:-[A-Z]+)?\\.CHECK-[0-9]{3}$"
+          },
+          "blocking": {
+            "type": "boolean"
+          },
+          "status": {
+            "enum": [
+              "pass",
+              "warn",
+              "fail",
+              "not-tested",
+              "not-applicable",
+              "manual-evidence-required"
+            ]
+          },
+          "expected": {},
+          "observed": {},
+          "evidence": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "properties": {
+                "uri": {
+                  "type": "string",
+                  "minLength": 1,
+                  "pattern": "\\S"
+                },
+                "sha256": {
+                  "type": "string",
+                  "pattern": "^[a-f0-9]{64}$",
+                  "minLength": 64,
+                  "maxLength": 64
+                }
+              },
+              "required": [
+                "uri",
+                "sha256"
+              ]
+            }
+          },
+          "rationale": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          }
+        },
+        "required": [
+          "standard",
+          "standard_version",
+          "requirement",
+          "check",
+          "blocking",
+          "status",
+          "expected",
+          "observed",
+          "evidence"
+        ],
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "not": {
+                    "const": "pass"
+                  }
+                }
+              }
+            },
+            "then": {
+              "required": [
+                "rationale"
+              ]
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "status": {
+                  "const": "not-applicable"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "evidence": {
+                  "minItems": 1
+                }
+              }
+            }
+          }
+        ]
+      },
+      "minItems": 1
+    },
+    "transaction_checks": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "standard": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "standard_version": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "check": {
+            "type": "string",
+            "pattern": "^[A-Z]+-[0-9]{3}(?:-[A-Z]+)?\\.CHECK-[0-9]{3}$"
+          },
+          "blocking": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "standard",
+          "standard_version",
+          "check",
+          "blocking"
+        ]
+      }
+    },
+    "evidence": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "uri": {
+            "type": "string",
+            "minLength": 1,
+            "pattern": "\\S"
+          },
+          "sha256": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "minLength": 64,
+            "maxLength": 64
+          }
+        },
+        "required": [
+          "uri",
+          "sha256"
+        ]
+      }
+    }
+  },
+  "required": [
+    "schema_version",
+    "evaluation_id",
+    "evaluated_at",
+    "evaluator",
+    "source",
+    "producer",
+    "registry_ref",
+    "upload_account",
+    "pack",
+    "subjects",
+    "decision",
+    "checks",
+    "transaction_checks",
+    "evidence"
+  ],
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://standards.osera.finos.org/schemas/osera-promotion-verdict-0.1.0.schema.json",
+  "title": "Proposed OSERA promotion verdict 0.1.0",
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "decision": {
+            "const": "promote"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "checks": {
+            "items": {
+              "if": {
+                "properties": {
+                  "blocking": {
+                    "const": true
+                  }
+                }
+              },
+              "then": {
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "pass",
+                      "not-applicable"
+                    ]
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  ]
+}

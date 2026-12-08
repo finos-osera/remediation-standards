@@ -111,3 +111,7 @@ OpenVEX and CycloneDX examples should identify the patched artifact, vulnerabili
   ]
 }
 ```
+
+## Promotion verdict
+
+The [promotion verdict example]({{ site.baseurl }}/examples/promotion-verdict/) illustrates the proposed pipeline output, artifact-adjacent filename, transaction receipt and failure cases. Its pending partial record does not authorize promotion.
