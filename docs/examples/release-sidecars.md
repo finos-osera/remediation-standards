@@ -85,3 +85,21 @@ These are acceptance criteria for the fitness/exchange implementation, not claim
 | Existing release was accepted under OSERA-SP-0.1.0 | Preserve that verdict; no automatic republishing or retrospective failure. |
 
 Before ratification, the fitness and exchange maintainers need to implement the checks, agree the signed-result verification contract with #57, and demonstrate these cases. The next pack must explicitly select the proposed standard versions and effective checks; publishing these draft pages does not activate them.
+
+## Build provenance review cases
+
+Apply the [REL-007 proposal]({{ site.baseurl }}/standards/rel-007-build-provenance-and-signed-attestation/) to the sample release above. Suppose one build creates the primary, sources and javadoc JARs. The producer supplies one signed statement with three subjects. The gate calculates each SHA-256, resolves the release tag and verifies that the platform attested that commit under an approved L3 configuration. Check any separately built deliverables against their own build evidence.
+
+| Case | Observation | Effect if enforcement is adopted |
+| --- | --- | --- |
+| All outputs match, the builder and parameters are trusted and recipients can verify the download | Mandatory checks pass for each output. | REL-007 permits promotion, subject to the other checks. |
+| Source fitness passes but the javadoc JAR is missing from the statement and has no other provenance | CHECK-001 fails for that JAR. | Withhold the release. |
+| A producer rebuilds an unchanged module and gets the upstream checksum | Evaluate the rebuild against its own provenance. | Withhold if the rebuild lacks L3 evidence. |
+| The signer is valid but the builder is trusted only to L2, the commit differs or an unrecognized parameter is present | CHECK-003 fails. Record the specific reason. | Withhold the release. |
+| The gate verifies the build but the repository offers only a verdict | CHECK-004 fails. | Withhold until recipients can obtain the evidence. |
+| An unpacked archive is repacked under a new version | Verify the transformation and its input digest. The previous statement cannot cover changed bytes. | Withhold if the new output lacks L3 evidence. |
+| A member is described as unchanged, with only a matching upstream checksum | Origin remains unresolved pending evidence of how the artifact was obtained. | Withhold until the origin is established and all applicable checks pass. |
+| Separate rules permit a direct copy and transfer records plus independent digest verification establish reuse | Record the original source and digest. No new build claim attaches to the copy. | Evaluate newly built outputs, including any regenerated package metadata, separately. |
+| Only the recommended evidence references are incomplete | Report CHECK-002 separately. | This finding alone does not block promotion under REL-007. |
+
+These cases illustrate the [proposed observations]({{ site.baseurl }}/fitness/#build-level-3-observations). They leave the existing release-file checks and earlier pack decisions unchanged.

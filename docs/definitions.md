@@ -35,6 +35,14 @@ In [REL-009-JAVA]({{ site.baseurl }}/standards/rel-009-java-line-release-and-bom
 
 A producer approved by the standards group or other agreed OSERA governance process to publish official OSERA artifacts for a named standards pack.
 
+## Build provenance
+
+A signed account of how a build platform produced specific outputs, identified by digest. Under the [REL-007 proposal]({{ site.baseurl }}/standards/rel-007-build-provenance-and-signed-attestation/), a recipient can check the downloaded bytes against the expected source and build process. A signed source fitness result describes the checks performed on a commit.
+
+## Trusted builder
+
+A build platform configuration that a verifier trusts up to an assessed SLSA Build level under a particular policy. The verifier checks the signing identity and builder identifier together. One approved producer may use multiple configurations with different trust levels.
+
 ## Patch basis
 
 The reason and source for a patch change. A patch basis can be an upstream commit backported to an older line, or a provider-developed fix where no upstream fix exists.

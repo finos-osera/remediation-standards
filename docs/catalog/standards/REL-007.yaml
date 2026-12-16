@@ -4,10 +4,10 @@ standard:
   sequence: 270
   standard_id: REL-007
   title: Build Provenance and Signed Attestation
-  summary: Producers should sign an attestation linking the published artifact digest
-    to the source tag, build process, SBOM, VEX, test evidence, and license audit.
+  summary: Every artifact built or rebuilt for an official OSERA release must meet
+    SLSA v1.2 Build Level 3. The proposed checks initially run in observe mode.
   doc-status: Pre-Draft
-  standard-version: 0.0.1
+  standard-version: 0.1.0
   candidate-pack: OSERA-SP-0.2.0 observe
   ratified-in: Not ratified
   ratified-date: Not ratified
@@ -20,19 +20,27 @@ standard:
   - Enterprise recipients
   requirements:
   - id: REL-007.REQ-001
-    level: SHOULD
-    text: Producers should sign an attestation linking the artifact digest to the
-      source tag and build provenance.
+    level: MUST
+    text: Every artifact built or rebuilt for an official OSERA release must meet
+      SLSA v1.2 Build Level 3. Producers must supply signed build provenance binding
+      each final output digest to the expected repository, release tag's resolved
+      commit and build process. Any claim of unchanged reuse must be evidenced.
     checkability: partially-automated
     checks:
     - id: REL-007.CHECK-001
-      title: Signed build provenance attestation is present
+      title: Every built output has signed Build L3 provenance for its exact bytes
+        and source
       type: release-evidence
       severity: observe
       implementation: osera-fitness.rel007.signed_build_attestation
       evidence:
+      - release_inventory
+      - artifact_origin
       - artifact_digest
+      - source_repository
       - source_tag
+      - source_commit
+      - build_provenance
       - attestation_signature
   - id: REL-007.REQ-002
     level: SHOULD
@@ -50,5 +58,45 @@ standard:
       - vex
       - test_evidence
       - license_audit
+  - id: REL-007.REQ-003
+    level: MUST
+    text: Before promotion the gate must verify each build against independently established
+      source and build expectations and a versioned policy trusting the signer and
+      builder configuration at Build L3. It must retain the result.
+    checkability: partially-automated
+    checks:
+    - id: REL-007.CHECK-003
+      title: The gate verifies Build L3 trust and release expectations per output
+      type: publication-gate
+      severity: observe
+      implementation: osera-fitness.rel007.verify_build_provenance
+      evidence:
+      - artifact_digest
+      - provenance_digest
+      - signer_identity
+      - builder_id
+      - builder_assessment
+      - trust_policy_version
+      - build_type
+      - external_parameters
+      - verification_result
+  - id: REL-007.REQ-004
+    level: MUST
+    text: Producers must make the original signed build provenance and verification
+      material available to recipients for independent verification of each built
+      artifact for as long as it is distributed.
+    checkability: partially-automated
+    checks:
+    - id: REL-007.CHECK-004
+      title: Recipients can retrieve and verify provenance for the distributed artifact
+      type: release-evidence
+      severity: observe
+      implementation: osera-fitness.rel007.provenance_distribution
+      evidence:
+      - artifact_digest
+      - provenance_reference
+      - provenance_digest
+      - verification_material
+      - retrieval_result
   source_path: docs/_standards/rel-007-build-provenance-and-signed-attestation.md
   url: "/standards/rel-007-build-provenance-and-signed-attestation/"
