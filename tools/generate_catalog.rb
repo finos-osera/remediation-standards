@@ -89,6 +89,23 @@ def validate_standard!(messages, standard, valid_statuses, valid_types)
   end
 end
 
+def pack_checks(pack, section, entry, standard)
+  return entry["checks"] if entry["checks"]
+
+  # A deferred entry can share the check list pinned by the pack's observe entry.
+  if section == "deferred_standards"
+    observed = Array(pack["observe_standards"]).find do |item|
+      item["id"] == entry["id"] && item["version"] == entry["version"]
+    end
+    return observed["checks"] if observed && observed["checks"]
+  end
+
+  if entry["version"] != standard["standard-version"]
+    abort("#{pack['id']}: missing pinned checks for #{entry['id']} #{entry['version']}")
+  end
+  standard.fetch("requirements").flat_map { |req| req.fetch("checks").map { |check| check.fetch("id") } }
+end
+
 def validate_pack!(messages, pack, standards_by_id, all_checks)
   id = pack["id"]
   error!(messages, "#{id}: schema-version must be #{PACK_SCHEMA_VERSION}") unless pack["schema-version"] == PACK_SCHEMA_VERSION
@@ -207,7 +224,7 @@ pack_catalogs = packs.to_h do |pack|
             "role" => entry["role"],
             "rationale" => entry["rationale"],
             "url" => standard["url"],
-            "checks" => entry["checks"] || Array(standard["requirements"]).flat_map { |req| Array(req["checks"]).map { |check| check["id"] } }
+            "checks" => pack_checks(pack, section, entry, standard)
           }
         end
       end
