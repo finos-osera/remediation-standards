@@ -44,6 +44,21 @@ test("recorded membership pins exact versions and checks; observe-only is not ra
     undefined,
   );
 });
+test("deferred catalog entries retain the observed version's pinned checks", () => {
+  const catalog = JSON.parse(
+    fs.readFileSync(
+      new URL("../../docs/catalog/packs/OSERA-SP-0.1.0.json", import.meta.url),
+      "utf8",
+    ),
+  );
+  for (const entry of baseline.pack.deferred_standards) {
+    const matches = (s) => s.id === entry.id && s.version === entry.version;
+    const observed = baseline.pack.observe_standards.find(matches);
+    const deferred = catalog.standards.deferred_standards.find(matches);
+    assert.deepEqual(deferred.checks, observed.checks, entry.id);
+  }
+});
+
 test("source hashes are reproducible and edits with unchanged versions are detected", () => {
   for (const s of baseline.standards)
     assert.equal(s.sha256, createHash("sha256").update(s.raw).digest("hex"));
