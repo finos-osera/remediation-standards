@@ -4,7 +4,7 @@ The Docusaurus site renders the authoritative standards and guidance in `docs/`,
 
 ## Try it
 
-Use Node 22 or later:
+Use Node 22.12.0 or later. Earlier Node 22 releases need an experimental flag to load the ES modules used by the CSS and development server dependencies.
 
 ```sh
 cd website
@@ -13,6 +13,12 @@ npm test
 npm run start
 # Or: npm run build && npm run serve
 ```
+
+### Temporary dependency overrides
+
+The current Docusaurus and search plugin releases constrain some transitive dependencies to affected versions. The npm overrides in `package.json` cover `css-what` across selector consumers, `serialize-javascript` in the webpack plugins, `tinypool` in the static renderer, and `uuid` and `websocket-driver` in SockJS. Keep `package-lock.json` in sync with npm.
+
+When upgrading those parent packages, try removing the corresponding overrides. Run `npm ci`, `npm audit` and `npm ls css-what serialize-javascript tinypool uuid websocket-driver` in `website/` to check every resolved copy. Repeat the tests, production build and local development server check before dropping a pin.
 
 ## Deployment
 
