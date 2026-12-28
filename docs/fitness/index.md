@@ -115,6 +115,30 @@ Each released binary or metadata-only package must have a retained immutable rec
 
 The [evidence example and review cases]({{ site.baseurl }}/examples/release-sidecars/) describe the proposed contract and its failure cases. Catalog implementation names are contracts for tooling work, not evidence of implemented checks. Adoption depends on the signed-result verification contract in [#57](https://github.com/finos-osera/remediation-standards/issues/57), implementations in fitness/exchange tooling, and inclusion of the exact versions and effective checks in a later ratified pack. Full source-to-binary build attestation remains the separate REL-007 track.
 
+## Build Level 3 observations
+
+[REL-007 0.1.0]({{ site.baseurl }}/standards/rel-007-build-provenance-and-signed-attestation/) proposes SLSA v1.2 Build Level 3 for every OSERA release build. Keep the OSERA-SP-0.1.0 table above pinned to REL-007 0.0.1. Report pilot results separately with the proposed version, output identity, digest and reason for each outcome. A source fitness run cannot pass a check on an artifact that has yet to be built.
+
+| Check | What a reviewer should be able to confirm |
+| --- | --- |
+| `REL-007.CHECK-001` | The release inventory accounts for every output. Each build, including a rebuild, has a signed statement covering the exact digest and source. |
+| `REL-007.CHECK-002` | The statement references the release evidence bundle. Report missing recommended references separately from the L3 decision. |
+| `REL-007.CHECK-003` | Verify the signature, digest, source, build definition and parameters. Record authenticated build time, promotion decision time and evidence that the signer and builder configuration had L3 approval at both times. Retain the policy version and log checkpoint. |
+| `REL-007.CHECK-004` | Test offline verification against the staged bytes and proposed decision. After publication confirm that a recipient can retrieve the final record and bundle by digest, authenticate a refreshed status snapshot and repeat verification without network access. |
+
+Record `fail` for absent required provenance, invalid signatures, mismatches or insufficient builder trust. Use `not-tested` when verification could not run and `manual-evidence-required` for unresolved origin or assessment evidence. Reserve `not-applicable` for a proven reuse with no new build, citing the applicable publication rule and evidence. A missing statement alone never establishes reuse.
+
+Keep the original gate result when a recipient checks later. Record the new result, snapshot issue time, expiry and reason separately. An incomplete bundle, invalid proof or attempted rollback fails CHECK-004. When a local snapshot is too old, record current status as `not-tested` pending refresh. A known revocation at promotion fails CHECK-003. Use `manual-evidence-required` for an earlier claim under incident review or an unverified build time. None of these outcomes is a verified pass.
+
+### Measuring the observe-only pilot
+
+Agree a minimum duration, sample sizes and thresholds before starting. Report each producer, ecosystem and builder configuration separately. Count each release submission once, excluding duplicate retries and synthetic tests. Record the numerator and denominator for both rates. An empty denominator means insufficient evidence.
+
+- **Coverage** is the percentage of all submitted in-scope built outputs that pass 001, 003 and 004. Include unsupported builds and missing evidence in the total. List verified copies separately and resolve unknown origins before concluding the pilot.
+- **False-block rate** is the percentage of independently confirmed compliant release submissions that REL-007 would incorrectly withhold. Have a reviewer check the evidence against the policy in force at the decision. Resolve disputes before reporting a final rate.
+
+Run the [review cases]({{ site.baseurl }}/examples/release-sidecars/#build-provenance-review-cases) separately and report any disagreement between gate and member. Record which outputs would prevent promotion without changing the actual pack verdict. A future blocking policy would require a pass for checks 001, 003 and 004 for every built output. Unresolved origins would also prevent promotion.
+
 ## Certification posture
 
 For v0.1.0, the working group SHOULD use "OSERA-SP-0.1.0 aligned" only when a repository publishes the fitness result and all blocking checks pass. The working group SHOULD NOT use "certified" until it has agreed reviewer identity, evidence retention, revocation, dispute handling, and trademark or badge rules.

@@ -15,6 +15,8 @@ See the [standard lifecycle]({{ site.baseurl }}/lifecycle/) for identifiers, ver
 
 These draft versions are candidates for the next pack; they do not establish a complete OSERA-SP-0.2.0 pack or ratify its membership. The future pack must select the parent/profile versions and effective checks explicitly, after the signed-result contract and gate implementation are ready. Existing OSERA-SP-0.1.0 pins, checks and verdicts remain unchanged; there is no retroactive sidecar promotion or evidence backfill.
 
+[Build provenance observations]({{ site.baseurl }}/fitness/#build-level-3-observations) are proposed separately for OSERA-SP-0.2.0. REL-007 0.1.0 targets SLSA v1.2 Build Level 3 for all OSERA release builds. Blocking enforcement would require a later ratified pack.
+
 ## Release history
 
 <table>
