@@ -1,41 +1,66 @@
 name: Dependabot security labels
-# Dependabot cannot apply different labels to security and routine PRs, so this
-# workflow adds CVE labels to PRs that fix a known advisory. It runs on
-# pull_request_target (Dependabot PRs get a read-only token on pull_request) and
-# never checks out or runs PR code.
+
 on:
-  pull_request_target:
-    types:
-      - opened
-      - reopened
-      - synchronize
+  pull_request:
+    types: [opened, reopened, synchronize]
+
 permissions: {}
+
 jobs:
   label:
-    if: github.actor == 'dependabot[bot]'
+    if: >-
+      github.event.pull_request.user.login == 'dependabot[bot]' &&
+      github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     permissions:
-      contents: read
-      issues: write
       pull-requests: write
     steps:
       - name: Harden Runner
         uses: step-security/harden-runner@aebdcf6156ab6691adf63218240e476564a1ed4c # v2.23.0
         with:
           egress-policy: audit
+      # Keep commit verification enabled. Never check out or run PR code.
       - name: Fetch Dependabot metadata
         id: metadata
         uses: dependabot/fetch-metadata@25dd0e34f4fe68f24cc83900b1fe3fe149efef98 # v3.1.0
         with:
           github-token: ${{ secrets.GITHUB_TOKEN }}
-      - name: Label security updates
-        if: steps.metadata.outputs.ghsa-id != ''
+      - name: Label updates that resolve a reviewed advisory
+        shell: python
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          UPDATES: ${{ steps.metadata.outputs.updated-dependencies-json }}
         run: |
-          for label in cve-remediation; do
-            gh label create "$label" --repo "$REPO" --force >/dev/null
-          done
-          gh pr edit "$PR_URL" --add-label "cve-remediation"
+          import json
+          import os
+          import subprocess
+
+          # Compare public advisories per package, including every member of a group.
+          def advisories(ecosystem, name, version):
+              pages = subprocess.check_output([
+                  "gh", "api", "--method", "GET", "/advisories", "--paginate", "--slurp",
+                  "-f", "type=reviewed", "-f", f"ecosystem={ecosystem}",
+                  "-f", f"affects={name}@{version.removeprefix('v')}",
+              ])
+              return {a["ghsa_id"] for page in json.loads(pages) for a in page
+                      if not a["withdrawn_at"]}
+
+          ecosystems = {"npm_and_yarn": "npm", "github_actions": "actions"}
+          for update in json.loads(os.environ["UPDATES"]):
+              ecosystem = ecosystems.get(update["packageEcosystem"])
+              old, new = update["prevVersion"], update["newVersion"]
+              if not ecosystem or not old or not new:
+                  print("::warning::Cannot compare this update's ecosystem or versions")
+                  continue
+              name = update["dependencyName"]
+              before = advisories(ecosystem, name, old)
+              if before and (fixed := before - advisories(ecosystem, name, new)):
+                  print("Resolved advisories:", ", ".join(sorted(fixed)))
+                  repo = os.environ["GITHUB_REPOSITORY"]
+                  number = int(os.environ["PR_NUMBER"])
+                  subprocess.run([
+                      "gh", "api", "--method", "POST", f"repos/{repo}/issues/{number}/labels",
+                      "-f", "labels[]=cve-remediation", "--silent",
+                  ], check=True)
+                  break
