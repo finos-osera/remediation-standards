@@ -123,12 +123,21 @@ The [evidence example and review cases]({{ site.baseurl }}/examples/release-side
 | --- | --- |
 | `REL-007.CHECK-001` | The release inventory accounts for every output. Each build, including a rebuild, has a signed statement covering the exact digest and source. |
 | `REL-007.CHECK-002` | The statement references the release evidence bundle. Report missing recommended references separately from the L3 decision. |
-| `REL-007.CHECK-003` | Before promotion the gate verifies the signature, digest, source, build definition and parameters against an effective L3 trust decision for the signer and builder configuration. |
-| `REL-007.CHECK-004` | A recipient can obtain the signed provenance and verification material for the same bytes. Check the staged distribution before promotion and confirm retrieval after publication. |
+| `REL-007.CHECK-003` | Verify the signature, digest, source, build definition and parameters. Record authenticated build time, promotion decision time and evidence that the signer and builder configuration had L3 approval at both times. Retain the policy version and log checkpoint. |
+| `REL-007.CHECK-004` | Test offline verification against the staged bytes and proposed decision. After publication confirm that a recipient can retrieve the final record and bundle by digest, authenticate a refreshed status snapshot and repeat verification without network access. |
 
 Record `fail` for absent required provenance, invalid signatures, mismatches or insufficient builder trust. Use `not-tested` when verification could not run and `manual-evidence-required` for unresolved origin or assessment evidence. Reserve `not-applicable` for a proven reuse with no new build, citing the applicable publication rule and evidence. A missing statement alone never establishes reuse.
 
-During observation, record which outputs would prevent promotion. Leave the actual pack verdict unchanged. Report verified builds against all in-scope builds by producer and configuration, listing unresolved origins and verified copies separately. A future blocking policy would require a pass for checks 001, 003 and 004 for every built output. Unresolved origins would also prevent promotion. See the [review cases]({{ site.baseurl }}/examples/release-sidecars/#build-provenance-review-cases).
+Keep the original gate result when a recipient checks later. Record the new result, snapshot issue time, expiry and reason separately. An incomplete bundle, invalid proof or attempted rollback fails CHECK-004. When a local snapshot is too old, record current status as `not-tested` pending refresh. A known revocation at promotion fails CHECK-003. Use `manual-evidence-required` for an earlier claim under incident review or an unverified build time. None of these outcomes is a verified pass.
+
+### Measuring the observe-only pilot
+
+Agree a minimum duration, sample sizes and thresholds before starting. Report each producer, ecosystem and builder configuration separately. Count each release submission once, excluding duplicate retries and synthetic tests. Record the numerator and denominator for both rates. An empty denominator means insufficient evidence.
+
+- **Coverage** is the percentage of all submitted in-scope built outputs that pass 001, 003 and 004. Include unsupported builds and missing evidence in the total. List verified copies separately and resolve unknown origins before concluding the pilot.
+- **False-block rate** is the percentage of independently confirmed compliant release submissions that REL-007 would incorrectly withhold. Have a reviewer check the evidence against the policy in force at the decision. Resolve disputes before reporting a final rate.
+
+Run the [review cases]({{ site.baseurl }}/examples/release-sidecars/#build-provenance-review-cases) separately and report any disagreement between gate and member. Record which outputs would prevent promotion without changing the actual pack verdict. A future blocking policy would require a pass for checks 001, 003 and 004 for every built output. Unresolved origins would also prevent promotion.
 
 ## Certification posture
 

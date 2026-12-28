@@ -103,3 +103,23 @@ Apply the [REL-007 proposal]({{ site.baseurl }}/standards/rel-007-build-provenan
 | Only the recommended evidence references are incomplete | Report CHECK-002 separately. | This finding alone does not block promotion under REL-007. |
 
 These cases illustrate the [proposed observations]({{ site.baseurl }}/fitness/#build-level-3-observations). They leave the existing release-file checks and earlier pack decisions unchanged.
+
+### A release built the day before revocation
+
+The builder produces the JAR on Monday while approved at L3. The authority records a revocation on Tuesday at 12:00 UTC. Use the same bytes for each [trust decision]({{ site.baseurl }}/standards/rel-007-build-provenance-and-signed-attestation/#builder-trust-and-revocation) below.
+
+| Scenario | Expected observation |
+| --- | --- |
+| The gate promoted the JAR on Monday. The operator retires the builder on Tuesday. | Keep Monday's pass and policy checkpoint. The historical claim stands. The builder is no longer eligible for new promotions. |
+| The gate checks the staged JAR on Monday but first promotes it at Tuesday's cutoff. | Recheck trust at promotion. CHECK-003 fails even with Monday's valid signature. The proposed blocking gate would withhold it. |
+| The gate promoted on Monday. Tuesday's notice reports a compromise starting Sunday. | Preserve Monday's record. Flag the digest and record `manual-evidence-required` for continued reliance until reassessment. Do the same if the exposure window is uncertain. |
+| A new approval starts Wednesday after an interruption. A different JAR was built during the gap. | CHECK-003 fails for that build even if the builder is eligible again at promotion. |
+
+### Repeating the check offline
+
+Start with the JAR, its [verification bundle]({{ site.baseurl }}/standards/rel-007-build-provenance-and-signed-attestation/#offline-verification) and independently installed trust roots. Disable network access.
+
+1. Verify Monday's bytes and decision. Record the policy version and the time covered by Monday's signed snapshot.
+2. Advance past the allowed age without importing an update. Keep the historical result. Current status is `not-tested` until refreshed.
+3. Import a fresh snapshot covering Tuesday's notice. Verify continuity and repeat the check. Report retirement or possible compromise as above, even though the JAR digest is unchanged.
+4. Try to replace the current snapshot with Monday's copy, then test a bundle missing a required proof. Each attempt fails CHECK-004. The archived copy remains available to audit Monday's decision.

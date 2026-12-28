@@ -41,7 +41,11 @@ A signed account of how a build platform produced specific outputs, identified b
 
 ## Trusted builder
 
-A build platform configuration that a verifier trusts up to an assessed SLSA Build level under a particular policy. The verifier checks the signing identity and builder identifier together. One approved producer may use multiple configurations with different trust levels.
+A build platform configuration that a verifier trusts up to an assessed SLSA Build level for a defined period. The verifier checks the signing identity and builder identifier together. One approved producer may use multiple configurations with different trust levels. The [REL-007 proposal]({{ site.baseurl }}/standards/rel-007-build-provenance-and-signed-attestation/#builder-trust-and-revocation) distinguishes the original promotion decision from later changes to trust.
+
+## Builder trust snapshot
+
+A signed, time-limited record of builder approvals, revocations and incident notices as of a particular checkpoint in the decision log. A checkpoint identifies the history covered by the snapshot. An [offline verifier]({{ site.baseurl }}/standards/rel-007-build-provenance-and-signed-attestation/#offline-verification) can authenticate that history using independently trusted keys and report how recent its information is.
 
 ## Patch basis
 

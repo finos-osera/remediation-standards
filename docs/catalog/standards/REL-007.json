@@ -69,7 +69,7 @@
       {
         "id": "REL-007.REQ-003",
         "level": "MUST",
-        "text": "Before promotion the gate must verify each build against independently established source and build expectations and a versioned policy trusting the signer and builder configuration at Build L3. It must retain the result.",
+        "text": "Before promotion the gate must verify each build against independent source and build expectations and an auditable, versioned trust policy. The signer and builder configuration must be trusted at Build L3 at build time and at promotion. The gate must retain the decision and its basis.",
         "checkability": "partially-automated",
         "checks": [
           {
@@ -85,6 +85,10 @@
               "builder_id",
               "builder_assessment",
               "trust_policy_version",
+              "builder_decision_log_checkpoint",
+              "build_time_evidence",
+              "promotion_time",
+              "builder_status",
               "build_type",
               "external_parameters",
               "verification_result"
@@ -95,12 +99,12 @@
       {
         "id": "REL-007.REQ-004",
         "level": "MUST",
-        "text": "Producers must make the original signed build provenance and verification material available to recipients for independent verification of each built artifact for as long as it is distributed.",
+        "text": "While distributing each built artifact, producers must provide its original signed provenance, a portable verification bundle and access to authenticated status updates so recipients can verify it offline.",
         "checkability": "partially-automated",
         "checks": [
           {
             "id": "REL-007.CHECK-004",
-            "title": "Recipients can retrieve and verify provenance for the distributed artifact",
+            "title": "Recipients can retrieve the evidence and verify the distributed artifact offline",
             "type": "release-evidence",
             "severity": "observe",
             "implementation": "osera-fitness.rel007.provenance_distribution",
@@ -109,7 +113,11 @@
               "provenance_reference",
               "provenance_digest",
               "verification_material",
-              "retrieval_result"
+              "retrieval_result",
+              "policy_snapshot",
+              "status_as_of",
+              "status_expires_at",
+              "offline_verification_result"
             ]
           }
         ]
